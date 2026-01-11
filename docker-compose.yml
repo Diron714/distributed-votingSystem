@@ -14,6 +14,11 @@ services:
       - db_data:/var/lib/postgresql/data
     networks:
       - voting-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U voting"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   api:
     build: ./api
@@ -24,7 +29,8 @@ services:
     ports:
       - "3000:3000"
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
     volumes:
       - ./api/src:/app/src
     networks:

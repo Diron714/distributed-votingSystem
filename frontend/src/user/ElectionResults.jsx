@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { PieChart, Pie, Tooltip, Cell, Legend, ResponsiveContainer } from "recharts";
 import { apiFetch } from "../api";
 
-const COLORS = ["#0066cc", "#00d4ff", "#e6f0ff", "#ffbb28", "#ff8042"];
+const COLORS = ["#065F46", "#047857", "#064E3B", "#059669", "#065F46", "#064E3B"];
 
 export default function ElectionResults({ electionId, endTime }) {
     const [data, setData] = useState([]);
@@ -85,33 +85,79 @@ export default function ElectionResults({ electionId, endTime }) {
     if (!isEnded) {
         return (
             <div style={{
-                height: 300,
+                minHeight: 300,
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
                 justifyContent: "center",
-                background: "var(--bg-page)",
-                borderRadius: "var(--radius)",
+                background: "rgba(0, 0, 0, 0.2)",
+                borderRadius: "16px",
                 textAlign: "center",
-                padding: "2rem"
+                padding: "3rem",
+                border: "1px solid rgba(255, 255, 255, 0.08)"
             }}>
-                <h4 style={{ margin: "0 0 1rem 0", color: "var(--text-secondary)" }}>Results Pending</h4>
-                <div style={{ fontSize: "2rem", fontWeight: "bold", color: "var(--primary)", fontFamily: "monospace" }}>
+                <h4 style={{ 
+                    margin: "0 0 1.5rem 0", 
+                    color: "rgba(255, 255, 255, 0.6)",
+                    fontSize: "1.1rem",
+                    fontWeight: 500
+                }}>Results Pending</h4>
+                <div style={{ 
+                    fontSize: "2.5rem", 
+                    fontWeight: "bold",
+                    background: "linear-gradient(135deg, #065F46 0%, #047857 100%)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    fontFamily: "monospace",
+                    marginBottom: "1rem"
+                }}>
                     {timeRemaining ? formatTime(timeRemaining) : "Loading..."}
                 </div>
-                <p style={{ marginTop: "1rem", fontSize: "0.9em", color: "var(--text-secondary)" }}>
+                <p style={{ 
+                    marginTop: "1rem", 
+                    fontSize: "0.95em", 
+                    color: "rgba(255, 255, 255, 0.5)" 
+                }}>
                     Results will be released automatically when the election ends.
                 </p>
             </div>
         );
     }
 
-    if (loading) return <p>Loading final results...</p>;
-    if (data.length === 0) return <p>No votes cast.</p>;
+    if (loading) return (
+        <div style={{
+            padding: "3rem",
+            textAlign: "center",
+            background: "rgba(0, 0, 0, 0.2)",
+            borderRadius: "16px",
+            border: "1px solid rgba(255, 255, 255, 0.08)"
+        }}>
+            <p style={{ color: "rgba(255, 255, 255, 0.6)" }}>Loading final results...</p>
+        </div>
+    );
+    if (data.length === 0) return (
+        <div style={{
+            padding: "3rem",
+            textAlign: "center",
+            background: "rgba(0, 0, 0, 0.2)",
+            borderRadius: "16px",
+            border: "1px solid rgba(255, 255, 255, 0.08)"
+        }}>
+            <p style={{ color: "rgba(255, 255, 255, 0.6)" }}>No votes cast.</p>
+        </div>
+    );
 
     return (
-        <div style={{ width: "100%", height: 300, position: "relative" }}>
-            <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}>
+        <div style={{ 
+            width: "100%", 
+            height: 350, 
+            position: "relative",
+            background: "rgba(0, 0, 0, 0.2)",
+            borderRadius: "16px",
+            padding: "1.5rem",
+            border: "1px solid rgba(255, 255, 255, 0.08)"
+        }}>
+            <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, padding: "1.5rem" }}>
                 <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                         <Pie
@@ -119,16 +165,27 @@ export default function ElectionResults({ electionId, endTime }) {
                             data={data}
                             cx="50%"
                             cy="50%"
-                            outerRadius={80}
+                            outerRadius={100}
                             fill="#8884d8"
-                            label
+                            label={(entry) => `${entry.name}: ${entry.value}`}
+                            labelLine={false}
                         >
                             {data.map((entry, index) => (
                                 <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                             ))}
                         </Pie>
-                        <Tooltip />
-                        <Legend />
+                        <Tooltip 
+                            contentStyle={{
+                                background: "rgba(20, 20, 20, 0.95)",
+                                border: "1px solid rgba(6, 95, 70, 0.25)",
+                                borderRadius: "8px",
+                                color: "#fff"
+                            }}
+                        />
+                        <Legend 
+                            wrapperStyle={{ color: "#fff" }}
+                            iconType="circle"
+                        />
                     </PieChart>
                 </ResponsiveContainer>
             </div>

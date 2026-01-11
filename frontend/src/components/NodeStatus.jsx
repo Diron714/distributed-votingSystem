@@ -21,43 +21,110 @@ export default function NodeStatus() {
     }, []);
 
     return (
-        <div className="card">
-            <div className="card-header">
-                <h3 className="text-sm" style={{ textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--text-secondary)" }}>
+        <div style={{
+            background: "rgba(20, 20, 20, 0.7)",
+            borderRadius: "24px",
+            padding: "28px",
+            border: "1px solid rgba(255, 255, 255, 0.08)",
+            backdropFilter: "blur(16px)",
+            boxShadow: "0 12px 32px rgba(0, 0, 0, 0.5)"
+        }}>
+            <div style={{
+                marginBottom: "1.5rem",
+                paddingBottom: "1rem",
+                borderBottom: "1px solid rgba(255, 255, 255, 0.08)"
+            }}>
+                <h3 style={{ 
+                    textTransform: "uppercase", 
+                    letterSpacing: "0.1em", 
+                    color: "rgba(255, 255, 255, 0.6)",
+                    fontSize: "0.75rem",
+                    fontWeight: 700,
+                    margin: 0
+                }}>
                     Network Status
                 </h3>
             </div>
 
-            <div className="grid gap-2">
+            <div style={{ display: "grid", gap: "1rem" }}>
                 {nodes.map(node => (
-                    <div key={node.id} className="flex justify-between items-center" style={{
-                        padding: "0.75rem",
-                        background: "var(--secondary)",
-                        borderRadius: "var(--radius)"
-                    }}>
-                        <div className="flex items-center gap-2">
+                    <div key={node.id} style={{
+                        padding: "1.25rem",
+                        background: "rgba(0, 0, 0, 0.3)",
+                        borderRadius: "16px",
+                        border: "1px solid rgba(255, 255, 255, 0.08)",
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        transition: "all 0.3s ease"
+                    }}
+                    onMouseEnter={(e) => {
+                        e.currentTarget.style.borderColor = "rgba(6, 95, 70, 0.25)";
+                        e.currentTarget.style.background = "rgba(6, 95, 70, 0.05)";
+                    }}
+                    onMouseLeave={(e) => {
+                        e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.08)";
+                        e.currentTarget.style.background = "rgba(0, 0, 0, 0.3)";
+                    }}
+                    >
+                        <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
                             <div style={{
-                                width: 8, height: 8, borderRadius: "50%",
-                                background: node.status === "active" ? "var(--success)" : "var(--warning)",
-                                boxShadow: node.status === "active" ? "0 0 0 2px #DCFCE7" : "0 0 0 2px #FEF3C7"
+                                width: 12, 
+                                height: 12, 
+                                borderRadius: "50%",
+                                background: node.status === "active" ? "#065F46" : "#F59E0B",
+                                boxShadow: node.status === "active" 
+                                    ? "0 0 12px rgba(6, 95, 70, 0.4)" 
+                                    : "0 0 12px rgba(245, 158, 11, 0.6)",
+                                animation: node.status === "active" ? "pulse 2s infinite" : "none"
                             }} />
-                            <div className="flex-col">
-                                <span style={{ fontWeight: 500, fontSize: "0.875rem" }}>{node.name}</span>
-                                <span className="text-sm text-muted" style={{ fontSize: "0.75rem" }}>ID: {node.id.toString().padStart(4, '0')}</span>
+                            <div>
+                                <div style={{ 
+                                    fontWeight: 600, 
+                                    fontSize: "0.95rem",
+                                    color: "#fff",
+                                    marginBottom: "2px"
+                                }}>{node.name}</div>
+                                <div style={{ 
+                                    fontSize: "0.75rem",
+                                    color: "rgba(255, 255, 255, 0.5)"
+                                }}>ID: {node.id.toString().padStart(4, '0')} • {node.latency}</div>
                             </div>
                         </div>
 
-                        <span className="badge" style={{ fontSize: "0.7em" }}>
+                        <span style={{ 
+                            fontSize: "0.7em",
+                            padding: "6px 12px",
+                            borderRadius: "20px",
+                            fontWeight: 700,
+                            background: node.status === "active" 
+                                ? "rgba(6, 95, 70, 0.15)" 
+                                : "rgba(245, 158, 11, 0.2)",
+                            color: node.status === "active" ? "#065F46" : "#F59E0B",
+                            border: `1px solid ${node.status === "active" ? "rgba(6, 95, 70, 0.3)" : "rgba(245, 158, 11, 0.4)"}`
+                        }}>
                             {node.status === "active" ? "CONSENSUS" : "SYNCING"}
                         </span>
                     </div>
                 ))}
             </div>
 
-            <div style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px dashed var(--border)", fontSize: "0.75rem", color: "var(--text-secondary)" }}>
-                System Consensus: <span style={{ color: "var(--success)", fontWeight: 600 }}>REACHED</span>
-                <br />
-                Block Height: #6,204,192
+            <div style={{ 
+                marginTop: "1.5rem", 
+                paddingTop: "1.5rem", 
+                borderTop: "1px solid rgba(255, 255, 255, 0.08)", 
+                fontSize: "0.85rem", 
+                color: "rgba(255, 255, 255, 0.6)",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center"
+            }}>
+                <div>
+                    System Consensus: <span style={{ color: "#065F46", fontWeight: 700 }}>REACHED</span>
+                </div>
+                <div style={{ color: "#065F46", fontWeight: 600, fontFamily: "monospace" }}>
+                    Block Height: #6,204,192
+                </div>
             </div>
         </div>
     );
