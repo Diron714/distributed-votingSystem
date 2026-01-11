@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { apiFetch } from "../api";
+//g
 
 export default function ViewResults() {
   const [elections, setElections] = useState([]);
